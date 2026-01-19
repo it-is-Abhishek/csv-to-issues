@@ -38,12 +38,12 @@ describe('CSV Parser', () => {
       expect(result[0]).toEqual({
         Title: 'Bug Fix',
         Description: 'Fix the login issue',
-        Priority: 'High'
+        Priority: 'High',
       })
       expect(result[1]).toEqual({
         Title: 'Feature',
         Description: 'Add new dashboard',
-        Priority: 'Medium'
+        Priority: 'Medium',
       })
     })
 

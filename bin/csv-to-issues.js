@@ -7,7 +7,6 @@ function parseEnvInt(varName, defaultValue) {
   return Number.isNaN(value) ? defaultValue : value
 }
 
-
 const BATCH_SIZE = parseEnvInt('BATCH_SIZE', 25)
 const BATCH_DELAY_MS = parseEnvInt('BATCH_DELAY_MS', 750)
 
@@ -18,7 +17,7 @@ const owner_repo = process.argv[2]
 let repoOwner, repoName
 
 if (owner_repo && owner_repo.includes('/')) {
-  [repoOwner, repoName] = owner_repo.split('/')
+  ;[repoOwner, repoName] = owner_repo.split('/')
 } else {
   console.error('❌ Repository owner and name are required!')
   console.error('   Usage: npx csv-to-github-issues [owner]/[repo]')
@@ -29,7 +28,9 @@ if (owner_repo && owner_repo.includes('/')) {
 if (!GITHUB_TOKEN) {
   console.error('❌ GITHUB_TOKEN environment variable is required!')
   console.error('   Create a Personal Access Token at: https://github.com/settings/tokens')
-  console.error('   Then run: GITHUB_TOKEN=[your_token_here] npx csv-to-github-issues [owner]/[repo]')
+  console.error(
+    '   Then run: GITHUB_TOKEN=[your_token_here] npx csv-to-github-issues [owner]/[repo]'
+  )
   process.exit(1)
 }
 
